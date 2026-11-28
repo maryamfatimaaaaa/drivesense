@@ -1,0 +1,29 @@
+{
+ "data": "surrogate",
+ "n_rows": 394002,
+ "n_trips": 47,
+ "hours": 10.99,
+ "n_windows": 3979,
+ "n_windows_valid": 3919,
+ "windows_per_driver": {
+  "D1": 889,
+  "D2": 1045,
+  "D3": 1034,
+  "D4": 1011
+ },
+ "windows_per_road": {
+  "secondary": 2225,
+  "highway": 1754
+ },
+ "session_label_dist": {
+  "normal": 0.423,
+  "aggressive": 0.313,
+  "risky": 0.264
+ },
+ "rule_label_dist": {
+  "normal": 0.723,
+  "aggressive": 0.181,
+  "risky": 0.096
+ },
+ "n_events": 2121
+}

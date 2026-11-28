@@ -1,0 +1,783 @@
+[
+ {
+  "window_id": "T05_w009",
+  "road_type": "secondary",
+  "probabilities": {
+   "low": 0.04985754191875458,
+   "medium": 0.6121672987937927,
+   "high": 0.3379752039909363
+  },
+  "anomaly": 0.9717741935483871,
+  "fused_score": 0.7096018856571567,
+  "confidence": 0.6121672987937927,
+  "events": [
+   {
+    "type": "swerve",
+    "t_start": 1.2,
+    "t_end": 1.5,
+    "peak": -0.85,
+    "unit": "rad/s",
+    "speed_kmh": 40.2
+   },
+   {
+    "type": "hard_brake",
+    "t_start": 4.4,
+    "t_end": 5.1,
+    "peak": -5.07,
+    "unit": "m/s^2",
+    "speed_kmh": 36.1
+   },
+   {
+    "type": "swerve",
+    "t_start": 9.2,
+    "t_end": 9.5,
+    "peak": -1.02,
+    "unit": "rad/s",
+    "speed_kmh": 32.7
+   },
+   {
+    "type": "hard_brake",
+    "t_start": 9.6,
+    "t_end": 9.9,
+    "peak": -3.53,
+    "unit": "m/s^2",
+    "speed_kmh": 29.5
+   }
+  ],
+  "abstained": false,
+  "abstain_reason": null,
+  "risk_level": "high",
+  "evidence": {
+   "window_id": "T05_w009",
+   "road_type": "secondary",
+   "window_seconds": 10,
+   "speed_limit_kmh": 50,
+   "risk_level": "high",
+   "scores": {
+    "p_low": 0.05,
+    "p_medium": 0.61,
+    "p_high": 0.34,
+    "anomaly": 0.97,
+    "confidence": 0.61
+   },
+   "features": {
+    "speed_mean": 33.43,
+    "speed_std": 5.2,
+    "speed_max": 40.41,
+    "ax_min": -5.07,
+    "ax_max": 3.64,
+    "yaw_abs_max": 1.02,
+    "hard_brake_count": 2.0,
+    "sudden_accel_count": 0.0,
+    "swerve_count": 2.0,
+    "heading_change_deg": 19.06,
+    "pct_over_limit": 0
+   },
+   "events": [
+    {
+     "type": "swerve",
+     "t_start": 1.2,
+     "t_end": 1.5,
+     "peak": -0.85,
+     "unit": "rad/s",
+     "speed_kmh": 40.2
+    },
+    {
+     "type": "hard_brake",
+     "t_start": 4.4,
+     "t_end": 5.1,
+     "peak": -5.07,
+     "unit": "m/s^2",
+     "speed_kmh": 36.1
+    },
+    {
+     "type": "swerve",
+     "t_start": 9.2,
+     "t_end": 9.5,
+     "peak": -1.02,
+     "unit": "rad/s",
+     "speed_kmh": 32.7
+    },
+    {
+     "type": "hard_brake",
+     "t_start": 9.6,
+     "t_end": 9.9,
+     "peak": -3.53,
+     "unit": "m/s^2",
+     "speed_kmh": 29.5
+    }
+   ],
+   "traffic": {
+    "cars": 3.0,
+    "motorcycles": 3.5,
+    "trucks": 0.0,
+    "buses": 0.2,
+    "pedestrians": 0.1
+   },
+   "top_factors_shap": [
+    {
+     "feature": "mean accel magnitude",
+     "value": 2.0,
+     "contribution": 0.134
+    },
+    {
+     "feature": "hard-brake count",
+     "value": 2.0,
+     "contribution": -0.128
+    },
+    {
+     "feature": "speed std (km/h)",
+     "value": 5.2,
+     "contribution": 0.12
+    },
+    {
+     "feature": "max speed (km/h)",
+     "value": 40.41,
+     "contribution": 0.119
+    }
+   ],
+   "unusual_features_vae": [
+    "hard-brake count",
+    "swerve count"
+   ],
+   "rules": [
+    {
+     "id": "R07",
+     "title": "Safe following distance",
+     "text": "Keep a gap of at least three seconds behind the vehicle ahead, and increase it in dense traffic, at night, in rain and behind motorcycles, which can stop or change lanes suddenly.",
+     "numbers": [
+      3
+     ]
+    },
+    {
+     "id": "R08",
+     "title": "Avoid harsh braking",
+     "text": "Scan well ahead and slow down early. Repeated hard braking usually means the following distance is too short or speed is too high for the traffic conditions.",
+     "numbers": []
+    },
+    {
+     "id": "R13",
+     "title": "Sharing the road with motorcycles",
+     "text": "Motorcycles and rickshaws often filter between lanes. Give them extra side space, check blind spots before moving sideways, and expect sudden stops and lane changes.",
+     "numbers": []
+    }
+   ],
+   "allowed_numbers": [
+    -5.1,
+    -5.07,
+    -5.0,
+    -4.0,
+    -3.53,
+    -3.5,
+    -1.02,
+    -1.0,
+    -0.85,
+    -0.8,
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.34,
+    0.6,
+    0.61,
+    0.8,
+    0.85,
+    0.97,
+    1.0,
+    1.02,
+    1.2,
+    1.5,
+    2.0,
+    3.0,
+    3.5,
+    3.53,
+    3.6,
+    3.64,
+    4.0,
+    4.4,
+    5.0,
+    5.07,
+    5.1,
+    5.2,
+    9.0,
+    9.2,
+    9.5,
+    9.6,
+    9.9,
+    10.0,
+    19.0,
+    19.06,
+    19.1,
+    29.5,
+    30.0,
+    32.7,
+    33.0,
+    33.4,
+    33.43,
+    34.0,
+    36.0,
+    36.1,
+    40.0,
+    40.2,
+    40.4,
+    40.41,
+    50.0,
+    61.0,
+    97.0
+   ],
+   "typed_numbers": {
+    "speed": [
+     5.0,
+     5.2,
+     29.5,
+     30.0,
+     32.7,
+     33.0,
+     33.4,
+     33.43,
+     36.0,
+     36.1,
+     40.0,
+     40.2,
+     40.4,
+     40.41,
+     50.0
+    ],
+    "accel": [
+     -5.1,
+     -5.07,
+     -5.0,
+     -4.0,
+     -3.53,
+     -3.5,
+     -1.02,
+     -1.0,
+     -0.85,
+     -0.8,
+     3.5,
+     3.53,
+     3.6,
+     3.64,
+     4.0,
+     5.0,
+     5.07,
+     5.1
+    ],
+    "percent": [
+     0.0,
+     5.0,
+     34.0,
+     61.0,
+     97.0
+    ],
+    "count": [
+     0.0,
+     2.0,
+     4.0
+    ],
+    "traffic": [
+     0.0,
+     0.1,
+     0.2,
+     3.0,
+     3.5,
+     4.0
+    ]
+   },
+   "_rag_query": "hard braking following distance hard braking following distance swerve lane change weaving motorcycles mixed traffic dense traffic"
+  },
+  "explanation": {
+   "risk_level": "high",
+   "english": "High risk. Speed averaged 33.4 km/h (max 40.4 km/h, standard deviation 5.2 km/h). 2 hard-braking event(s) were detected, the strongest a deceleration of 5.07 m/s^2. 2 swerve or sharp lane-change event(s) were detected. The road camera shows on average 3.5 motorcycles, 3 cars and 0 trucks per frame, which may partly explain the braking. The pattern is unusual compared with normal driving (anomaly score 0.97). Advisory: Keep at least a three-second gap to the vehicle ahead [R07].",
+   "urdu": "خطرے کی سطح: زیادہ۔ اوسط رفتار 33.4 کلومیٹر فی گھنٹہ رہی (زیادہ سے زیادہ 40.4، اتار چڑھاؤ 5.2 کلومیٹر فی گھنٹہ)۔ 2 بار اچانک بریک لگائی گئی، سب سے شدید 5.07 m/s^2 کی رفتار میں کمی۔ 2 بار گاڑی نے تیزی سے لین بدلی یا دائیں بائیں ہوئی۔ سڑک کے کیمرے میں فی فریم اوسطاً 3.5 موٹر سائیکلیں، 3 کاریں اور 0 ٹرک نظر آئے، جو بریک لگانے کی ایک وجہ ہو سکتے ہیں۔ یہ انداز عام ڈرائیونگ سے مختلف ہے (غیر معمولی پن اسکور 0.97)۔ مشورہ: آگے والی گاڑی سے کم از کم تین سیکنڈ کا فاصلہ رکھیں [R07]۔",
+   "cited_rules": [
+    "R07"
+   ]
+  },
+  "source": "template_fallback",
+  "trace": [
+   {
+    "attempt": 0,
+    "provider": "groq",
+    "passed": false,
+    "violations": [
+     "provider error: 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+    ],
+    "latency_s": 0.38
+   },
+   {
+    "attempt": 1,
+    "provider": "groq",
+    "passed": false,
+    "violations": [
+     "provider error: 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+    ],
+    "latency_s": 0.41
+   },
+   {
+    "attempt": "fallback",
+    "provider": "template",
+    "passed": true,
+    "violations": []
+   }
+  ]
+ },
+ {
+  "window_id": "T05_w050",
+  "road_type": "secondary",
+  "probabilities": {
+   "low": 0.15212571620941162,
+   "medium": 0.6943131685256958,
+   "high": 0.153561070561409
+  },
+  "anomaly": 0.8266129032258065,
+  "fused_score": 0.5658966985441023,
+  "confidence": 0.6943131685256958,
+  "events": [
+   {
+    "type": "hard_brake",
+    "t_start": 5.3,
+    "t_end": 5.7,
+    "peak": -4.51,
+    "unit": "m/s^2",
+    "speed_kmh": 25.5
+   }
+  ],
+  "abstained": false,
+  "abstain_reason": null,
+  "risk_level": "medium",
+  "evidence": {
+   "window_id": "T05_w050",
+   "road_type": "secondary",
+   "window_seconds": 10,
+   "speed_limit_kmh": 50,
+   "risk_level": "medium",
+   "scores": {
+    "p_low": 0.15,
+    "p_medium": 0.69,
+    "p_high": 0.15,
+    "anomaly": 0.83,
+    "confidence": 0.69
+   },
+   "features": {
+    "speed_mean": 24.35,
+    "speed_std": 6.16,
+    "speed_max": 31.51,
+    "ax_min": -4.51,
+    "ax_max": 2.07,
+    "yaw_abs_max": 0.05,
+    "hard_brake_count": 1.0,
+    "sudden_accel_count": 0.0,
+    "swerve_count": 0.0,
+    "heading_change_deg": 1.67,
+    "pct_over_limit": 0
+   },
+   "events": [
+    {
+     "type": "hard_brake",
+     "t_start": 5.3,
+     "t_end": 5.7,
+     "peak": -4.51,
+     "unit": "m/s^2",
+     "speed_kmh": 25.5
+    }
+   ],
+   "traffic": {
+    "cars": 3.9,
+    "motorcycles": 4.1,
+    "trucks": 0.0,
+    "buses": 0.3,
+    "pedestrians": 0.4
+   },
+   "top_factors_shap": [
+    {
+     "feature": "speed variability",
+     "value": 0.24,
+     "contribution": 0.475
+    },
+    {
+     "feature": "max lateral accel",
+     "value": 0.69,
+     "contribution": 0.218
+    },
+    {
+     "feature": "yaw rate std",
+     "value": 0.02,
+     "contribution": -0.1
+    },
+    {
+     "feature": "max speed (km/h)",
+     "value": 31.51,
+     "contribution": -0.099
+    }
+   ],
+   "unusual_features_vae": [
+    "speed std (km/h)",
+    "max jerk"
+   ],
+   "rules": [
+    {
+     "id": "R07",
+     "title": "Safe following distance",
+     "text": "Keep a gap of at least three seconds behind the vehicle ahead, and increase it in dense traffic, at night, in rain and behind motorcycles, which can stop or change lanes suddenly.",
+     "numbers": [
+      3
+     ]
+    },
+    {
+     "id": "R08",
+     "title": "Avoid harsh braking",
+     "text": "Scan well ahead and slow down early. Repeated hard braking usually means the following distance is too short or speed is too high for the traffic conditions.",
+     "numbers": []
+    },
+    {
+     "id": "R18",
+     "title": "Speed for conditions",
+     "text": "A speed limit is a maximum, not a target. In dense or mixed traffic drive well below the limit so that you can stop within the distance you can see is clear.",
+     "numbers": []
+    }
+   ],
+   "allowed_numbers": [
+    -5.0,
+    -4.51,
+    -4.5,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.3,
+    0.4,
+    0.69,
+    0.7,
+    0.8,
+    0.83,
+    1.0,
+    1.67,
+    1.7,
+    2.0,
+    2.07,
+    2.1,
+    3.0,
+    3.9,
+    4.0,
+    4.1,
+    4.5,
+    4.51,
+    5.0,
+    5.3,
+    5.7,
+    6.0,
+    6.16,
+    6.2,
+    10.0,
+    15.0,
+    24.0,
+    24.35,
+    24.4,
+    25.5,
+    26.0,
+    31.5,
+    31.51,
+    32.0,
+    50.0,
+    69.0,
+    83.0
+   ],
+   "typed_numbers": {
+    "speed": [
+     6.0,
+     6.16,
+     6.2,
+     24.0,
+     24.35,
+     24.4,
+     25.5,
+     26.0,
+     31.5,
+     31.51,
+     32.0,
+     50.0
+    ],
+    "accel": [
+     -5.0,
+     -4.51,
+     -4.5,
+     2.0,
+     2.07,
+     2.1,
+     4.5,
+     4.51,
+     5.0
+    ],
+    "percent": [
+     0.0,
+     15.0,
+     69.0,
+     83.0
+    ],
+    "count": [
+     0.0,
+     1.0
+    ],
+    "traffic": [
+     0.0,
+     0.3,
+     0.4,
+     3.9,
+     4.0,
+     4.1
+    ]
+   },
+   "_rag_query": "hard braking following distance inconsistent speed speed variation motorcycles mixed traffic dense traffic"
+  },
+  "explanation": {
+   "risk_level": "medium",
+   "english": "Medium risk. Speed averaged 24.4 km/h (max 31.5 km/h, standard deviation 6.2 km/h). 1 hard-braking event(s) were detected, the strongest a deceleration of 4.51 m/s^2. The road camera shows on average 4.1 motorcycles, 3.9 cars and 0 trucks per frame, which may partly explain the braking. Advisory: Keep at least a three-second gap to the vehicle ahead [R07].",
+   "urdu": "خطرے کی سطح: درمیانہ۔ اوسط رفتار 24.4 کلومیٹر فی گھنٹہ رہی (زیادہ سے زیادہ 31.5، اتار چڑھاؤ 6.2 کلومیٹر فی گھنٹہ)۔ 1 بار اچانک بریک لگائی گئی، سب سے شدید 4.51 m/s^2 کی رفتار میں کمی۔ سڑک کے کیمرے میں فی فریم اوسطاً 4.1 موٹر سائیکلیں، 3.9 کاریں اور 0 ٹرک نظر آئے، جو بریک لگانے کی ایک وجہ ہو سکتے ہیں۔ مشورہ: آگے والی گاڑی سے کم از کم تین سیکنڈ کا فاصلہ رکھیں [R07]۔",
+   "cited_rules": [
+    "R07"
+   ]
+  },
+  "source": "template_fallback",
+  "trace": [
+   {
+    "attempt": 0,
+    "provider": "groq",
+    "passed": false,
+    "violations": [
+     "provider error: 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+    ],
+    "latency_s": 0.43
+   },
+   {
+    "attempt": 1,
+    "provider": "groq",
+    "passed": false,
+    "violations": [
+     "provider error: 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+    ],
+    "latency_s": 0.38
+   },
+   {
+    "attempt": "fallback",
+    "provider": "template",
+    "passed": true,
+    "violations": []
+   }
+  ]
+ },
+ {
+  "window_id": "T01_w008",
+  "road_type": "secondary",
+  "probabilities": {
+   "low": 0.8023709654808044,
+   "medium": 0.17300109565258026,
+   "high": 0.02462797425687313
+  },
+  "anomaly": 0.27419354838709675,
+  "fused_score": 0.14374153330441444,
+  "confidence": 0.8023709654808044,
+  "events": [],
+  "abstained": false,
+  "abstain_reason": null,
+  "risk_level": "low",
+  "evidence": {
+   "window_id": "T01_w008",
+   "road_type": "secondary",
+   "window_seconds": 10,
+   "speed_limit_kmh": 50,
+   "risk_level": "low",
+   "scores": {
+    "p_low": 0.8,
+    "p_medium": 0.17,
+    "p_high": 0.02,
+    "anomaly": 0.27,
+    "confidence": 0.8
+   },
+   "features": {
+    "speed_mean": 23.31,
+    "speed_std": 0.87,
+    "speed_max": 24.69,
+    "ax_min": -2.14,
+    "ax_max": 1.53,
+    "yaw_abs_max": 0.05,
+    "hard_brake_count": 0.0,
+    "sudden_accel_count": 0.0,
+    "swerve_count": 0.0,
+    "heading_change_deg": 1.2,
+    "pct_over_limit": 0
+   },
+   "events": [],
+   "traffic": {
+    "cars": 3.4,
+    "motorcycles": 4.5,
+    "trucks": 0.0,
+    "buses": 0.2,
+    "pedestrians": 0.0
+   },
+   "top_factors_shap": [
+    {
+     "feature": "max speed (km/h)",
+     "value": 24.69,
+     "contribution": 0.33
+    },
+    {
+     "feature": "speed std (km/h)",
+     "value": 0.87,
+     "contribution": 0.205
+    },
+    {
+     "feature": "mean jerk",
+     "value": 9.14,
+     "contribution": 0.205
+    },
+    {
+     "feature": "strongest acceleration (m/s^2)",
+     "value": 1.53,
+     "contribution": 0.12
+    }
+   ],
+   "unusual_features_vae": [
+    "strongest acceleration (m/s^2)",
+    "min speed (km/h)"
+   ],
+   "rules": [
+    {
+     "id": "R13",
+     "title": "Sharing the road with motorcycles",
+     "text": "Motorcycles and rickshaws often filter between lanes. Give them extra side space, check blind spots before moving sideways, and expect sudden stops and lane changes.",
+     "numbers": []
+    },
+    {
+     "id": "R07",
+     "title": "Safe following distance",
+     "text": "Keep a gap of at least three seconds behind the vehicle ahead, and increase it in dense traffic, at night, in rain and behind motorcycles, which can stop or change lanes suddenly.",
+     "numbers": [
+      3
+     ]
+    },
+    {
+     "id": "R18",
+     "title": "Speed for conditions",
+     "text": "A speed limit is a maximum, not a target. In dense or mixed traffic drive well below the limit so that you can stop within the distance you can see is clear.",
+     "numbers": []
+    }
+   ],
+   "allowed_numbers": [
+    -2.14,
+    -2.1,
+    -2.0,
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.17,
+    0.2,
+    0.27,
+    0.3,
+    0.8,
+    0.87,
+    0.9,
+    1.0,
+    1.2,
+    1.5,
+    1.53,
+    2.0,
+    3.0,
+    3.4,
+    4.0,
+    4.5,
+    10.0,
+    17.0,
+    23.0,
+    23.3,
+    23.31,
+    24.69,
+    24.7,
+    25.0,
+    27.0,
+    50.0,
+    80.0
+   ],
+   "typed_numbers": {
+    "speed": [
+     0.87,
+     0.9,
+     1.0,
+     23.0,
+     23.3,
+     23.31,
+     24.69,
+     24.7,
+     25.0,
+     50.0
+    ],
+    "accel": [
+     -2.14,
+     -2.1,
+     -2.0,
+     1.5,
+     1.53,
+     2.0,
+     2.1,
+     2.14
+    ],
+    "percent": [
+     0.0,
+     2.0,
+     17.0,
+     27.0,
+     80.0
+    ],
+    "count": [
+     0.0
+    ],
+    "traffic": [
+     0.0,
+     0.2,
+     3.0,
+     3.4,
+     4.0,
+     4.5
+    ]
+   },
+   "_rag_query": "motorcycles mixed traffic dense traffic"
+  },
+  "explanation": {
+   "risk_level": "low",
+   "english": "Low risk. Speed averaged 23.3 km/h (max 24.7 km/h, standard deviation 0.9 km/h). No hard braking, sudden acceleration or swerving was detected. The road camera shows on average 4.5 motorcycles, 3.4 cars and 0 trucks per frame. Advisory: Give motorcycles extra side space and expect sudden stops [R13].",
+   "urdu": "خطرے کی سطح: کم۔ اوسط رفتار 23.3 کلومیٹر فی گھنٹہ رہی (زیادہ سے زیادہ 24.7، اتار چڑھاؤ 0.9 کلومیٹر فی گھنٹہ)۔ کوئی اچانک بریک، تیز رفتاری یا تیز لین تبدیلی ریکارڈ نہیں ہوئی۔ سڑک کے کیمرے میں فی فریم اوسطاً 4.5 موٹر سائیکلیں، 3.4 کاریں اور 0 ٹرک نظر آئے۔ مشورہ: موٹر سائیکلوں کو اضافی جگہ دیں اور ان کے اچانک رکنے کی توقع رکھیں [R13]۔",
+   "cited_rules": [
+    "R13"
+   ]
+  },
+  "source": "template_fallback",
+  "trace": [
+   {
+    "attempt": 0,
+    "provider": "groq",
+    "passed": false,
+    "violations": [
+     "provider error: 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+    ],
+    "latency_s": 0.39
+   },
+   {
+    "attempt": 1,
+    "provider": "groq",
+    "passed": false,
+    "violations": [
+     "provider error: 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+    ],
+    "latency_s": 0.4
+   },
+   {
+    "attempt": "fallback",
+    "provider": "template",
+    "passed": true,
+    "violations": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+scenario,gold,retrieved,query
+highway speeding,"['R01', 'R18']","['R01', 'R18', 'R15']",speeding speed limit over limit
+secondary speeding,"['R03', 'R18']","['R03', 'R18', 'R15']",speeding speed limit over limit
+"3 hard brakes, many motorcycles","['R07', 'R08', 'R13']","['R07', 'R08', 'R18']",hard braking following distance hard braking following distance motorcycles mixed traffic dense traffic
+"2 hard brakes, no video","['R07', 'R08']","['R07', 'R08', 'R18']",hard braking following distance hard braking following distance
+sudden acceleration x2,['R09'],"['R09', 'R13']",sudden acceleration
+swerves among motorcycles,"['R10', 'R11', 'R13']","['R13', 'R10', 'R07']",swerve lane change weaving motorcycles mixed traffic dense traffic
+"swerve on highway, no video","['R10', 'R11', 'R12']","['R10', 'R11', 'R12']",swerve lane change weaving
+high speed variability,['R15'],"['R15', 'R18', 'R03']",inconsistent speed speed variation
+sharp turn,['R16'],['R16'],sharp turn turning
+pedestrians only,['R17'],"['R17', 'R09']",pedestrians
+trucks + hard brake on highway,"['R07', 'R08', 'R14']","['R07', 'R08', 'R14']",hard braking following distance trucks heavy vehicles
+dense traffic + speeding,"['R03', 'R13', 'R18']","['R18', 'R13', 'R07']",speeding speed limit over limit motorcycles mixed traffic dense traffic
+calm drive,"['R07', 'R15']","['R07', 'R15', 'R08']",keep a steady speed following distance
+hard brake + speeding highway,"['R01', 'R07', 'R08']","['R08', 'R07', 'R01']",hard braking following distance speeding speed limit over limit
+sudden accel + swerve,"['R09', 'R10', 'R11', 'R12']","['R10', 'R09', 'R11']",sudden acceleration swerve lane change weaving
+inconsistent speed + hard brake,"['R07', 'R08', 'R15']","['R08', 'R07', 'R15']",hard braking following distance inconsistent speed speed variation
+"dense motorcycles, no events","['R13', 'R18']","['R13', 'R07', 'R18']",motorcycles mixed traffic dense traffic
+swerve + trucks,"['R10', 'R11', 'R14']","['R10', 'R11', 'R14']",swerve lane change weaving trucks heavy vehicles
+sharp turn + pedestrians,"['R16', 'R17']","['R16', 'R17', 'R09']",sharp turn turning pedestrians
+sudden accel + speeding highway,"['R01', 'R09', 'R18']","['R09', 'R01', 'R18']",sudden acceleration speeding speed limit over limit

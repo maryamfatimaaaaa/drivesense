@@ -1,0 +1,733 @@
+{
+ "n_windows": 3919,
+ "regimes": {
+  "session": {
+   "majority_class": {
+    "macro_f1": 0.198,
+    "accuracy": 0.423,
+    "per_class_f1": [
+     0.594,
+     0.0,
+     0.0
+    ]
+   },
+   "logreg_sensor+traffic": {
+    "macro_f1": 0.396,
+    "accuracy": 0.416,
+    "per_class_f1": [
+     0.54,
+     0.356,
+     0.292
+    ]
+   },
+   "random_forest_sensor+traffic": {
+    "macro_f1": 0.395,
+    "accuracy": 0.414,
+    "per_class_f1": [
+     0.529,
+     0.347,
+     0.308
+    ]
+   },
+   "xgb_sensor_only": {
+    "macro_f1": 0.395,
+    "accuracy": 0.415,
+    "per_class_f1": [
+     0.538,
+     0.328,
+     0.319
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     }
+    },
+    "seconds": 3.1
+   },
+   "xgb_sensor+traffic": {
+    "macro_f1": 0.402,
+    "accuracy": 0.418,
+    "per_class_f1": [
+     0.53,
+     0.364,
+     0.313
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     }
+    },
+    "seconds": 3.2
+   },
+   "xgb_sensor+traffic+tuned_thresholds": {
+    "macro_f1": 0.392,
+    "accuracy": 0.401,
+    "per_class_f1": [
+     0.484,
+     0.336,
+     0.357
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.57
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.45,
+      "t2": 0.65
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.42,
+      "t2": 0.57
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.38,
+      "t2": 0.53
+     }
+    },
+    "seconds": 13.3
+   },
+   "xgb_sensor_only+VAE_fusion": {
+    "macro_f1": 0.382,
+    "accuracy": 0.408,
+    "per_class_f1": [
+     0.535,
+     0.31,
+     0.302
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.3,
+      "t1": 0.55,
+      "t2": 0.68
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.45,
+      "t2": 0.62
+     },
+     "D3": {
+      "w": 0.5,
+      "t1": 0.5,
+      "t2": 0.68
+     },
+     "D4": {
+      "w": 0.5,
+      "t1": 0.57,
+      "t2": 0.75
+     }
+    },
+    "seconds": 84.6
+   },
+   "FULL: xgb_sensor+traffic+VAE_fusion": {
+    "macro_f1": 0.392,
+    "accuracy": 0.419,
+    "per_class_f1": [
+     0.545,
+     0.329,
+     0.302
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.3,
+      "t1": 0.57,
+      "t2": 0.68
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.45,
+      "t2": 0.65
+     },
+     "D3": {
+      "w": 0.3,
+      "t1": 0.5,
+      "t2": 0.68
+     },
+     "D4": {
+      "w": 0.5,
+      "t1": 0.55,
+      "t2": 0.72
+     }
+    },
+    "seconds": 96.8
+   },
+   "vae_anomaly_auroc_normal_vs_not": {
+    "xgb_sensor_only+VAE_fusion": 0.616,
+    "FULL: xgb_sensor+traffic+VAE_fusion": 0.616
+   },
+   "confusion_matrix_full": [
+    [
+     961,
+     470,
+     226
+    ],
+    [
+     489,
+     398,
+     342
+    ],
+    [
+     422,
+     326,
+     285
+    ]
+   ],
+   "final_model_fusion": {
+    "w": 0.3,
+    "t1": 0.53,
+    "t2": 0.65
+   },
+   "final_vae_epochs": 123
+  },
+  "rule": {
+   "majority_class": {
+    "macro_f1": 0.28,
+    "accuracy": 0.723,
+    "per_class_f1": [
+     0.839,
+     0.0,
+     0.0
+    ]
+   },
+   "logreg_sensor+traffic": {
+    "macro_f1": 0.696,
+    "accuracy": 0.724,
+    "per_class_f1": [
+     0.773,
+     0.948,
+     0.365
+    ]
+   },
+   "random_forest_sensor+traffic": {
+    "macro_f1": 0.755,
+    "accuracy": 0.844,
+    "per_class_f1": [
+     0.888,
+     0.967,
+     0.411
+    ]
+   },
+   "xgb_sensor_only": {
+    "macro_f1": 0.755,
+    "accuracy": 0.843,
+    "per_class_f1": [
+     0.886,
+     0.975,
+     0.404
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     }
+    },
+    "seconds": 2.6
+   },
+   "xgb_sensor+traffic": {
+    "macro_f1": 0.754,
+    "accuracy": 0.846,
+    "per_class_f1": [
+     0.889,
+     0.974,
+     0.4
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.25,
+      "t2": 0.6
+     }
+    },
+    "seconds": 2.5
+   },
+   "xgb_sensor+traffic+tuned_thresholds": {
+    "macro_f1": 0.736,
+    "accuracy": 0.831,
+    "per_class_f1": [
+     0.881,
+     0.926,
+     0.4
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     }
+    },
+    "seconds": 9.8
+   },
+   "xgb_sensor_only+VAE_fusion": {
+    "macro_f1": 0.736,
+    "accuracy": 0.828,
+    "per_class_f1": [
+     0.878,
+     0.926,
+     0.404
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     }
+    },
+    "seconds": 107.0
+   },
+   "FULL: xgb_sensor+traffic+VAE_fusion": {
+    "macro_f1": 0.736,
+    "accuracy": 0.831,
+    "per_class_f1": [
+     0.881,
+     0.926,
+     0.4
+    ],
+    "fusion_params_per_fold": {
+     "D1": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D2": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D3": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     },
+     "D4": {
+      "w": 0.0,
+      "t1": 0.47,
+      "t2": 0.5
+     }
+    },
+    "seconds": 100.0
+   },
+   "vae_anomaly_auroc_normal_vs_not": {
+    "xgb_sensor_only+VAE_fusion": 0.7,
+    "FULL: xgb_sensor+traffic+VAE_fusion": 0.7
+   },
+   "confusion_matrix_full": [
+    [
+     2406,
+     46,
+     382
+    ],
+    [
+     49,
+     661,
+     0
+    ],
+    [
+     176,
+     10,
+     189
+    ]
+   ],
+   "final_model_fusion": {
+    "w": 0.0,
+    "t1": 0.47,
+    "t2": 0.5
+   },
+   "final_vae_epochs": 127
+  }
+ },
+ "selective_prediction": {
+  "session": [
+   {
+    "tau": 0.0,
+    "coverage": 0.987,
+    "macro_f1_answered": 0.394,
+    "accuracy_answered": 0.422,
+    "high_risk_missed_rate": 0.407
+   },
+   {
+    "tau": 0.4,
+    "coverage": 0.911,
+    "macro_f1_answered": 0.399,
+    "accuracy_answered": 0.426,
+    "high_risk_missed_rate": 0.368
+   },
+   {
+    "tau": 0.45,
+    "coverage": 0.789,
+    "macro_f1_answered": 0.409,
+    "accuracy_answered": 0.433,
+    "high_risk_missed_rate": 0.312
+   },
+   {
+    "tau": 0.5,
+    "coverage": 0.66,
+    "macro_f1_answered": 0.415,
+    "accuracy_answered": 0.434,
+    "high_risk_missed_rate": 0.263
+   },
+   {
+    "tau": 0.55,
+    "coverage": 0.53,
+    "macro_f1_answered": 0.425,
+    "accuracy_answered": 0.436,
+    "high_risk_missed_rate": 0.199
+   },
+   {
+    "tau": 0.6,
+    "coverage": 0.432,
+    "macro_f1_answered": 0.43,
+    "accuracy_answered": 0.436,
+    "high_risk_missed_rate": 0.151
+   },
+   {
+    "tau": 0.65,
+    "coverage": 0.354,
+    "macro_f1_answered": 0.432,
+    "accuracy_answered": 0.433,
+    "high_risk_missed_rate": 0.094
+   },
+   {
+    "tau": 0.7,
+    "coverage": 0.29,
+    "macro_f1_answered": 0.423,
+    "accuracy_answered": 0.423,
+    "high_risk_missed_rate": 0.061
+   },
+   {
+    "tau": 0.8,
+    "coverage": 0.223,
+    "macro_f1_answered": 0.396,
+    "accuracy_answered": 0.416,
+    "high_risk_missed_rate": 0.02
+   }
+  ],
+  "rule": [
+   {
+    "tau": 0.0,
+    "coverage": 0.987,
+    "macro_f1_answered": 0.734,
+    "accuracy_answered": 0.831,
+    "high_risk_missed_rate": 0.467
+   },
+   {
+    "tau": 0.4,
+    "coverage": 0.987,
+    "macro_f1_answered": 0.734,
+    "accuracy_answered": 0.831,
+    "high_risk_missed_rate": 0.467
+   },
+   {
+    "tau": 0.45,
+    "coverage": 0.987,
+    "macro_f1_answered": 0.734,
+    "accuracy_answered": 0.831,
+    "high_risk_missed_rate": 0.467
+   },
+   {
+    "tau": 0.5,
+    "coverage": 0.986,
+    "macro_f1_answered": 0.734,
+    "accuracy_answered": 0.831,
+    "high_risk_missed_rate": 0.467
+   },
+   {
+    "tau": 0.55,
+    "coverage": 0.944,
+    "macro_f1_answered": 0.761,
+    "accuracy_answered": 0.856,
+    "high_risk_missed_rate": 0.443
+   },
+   {
+    "tau": 0.6,
+    "coverage": 0.899,
+    "macro_f1_answered": 0.77,
+    "accuracy_answered": 0.871,
+    "high_risk_missed_rate": 0.389
+   },
+   {
+    "tau": 0.65,
+    "coverage": 0.857,
+    "macro_f1_answered": 0.785,
+    "accuracy_answered": 0.888,
+    "high_risk_missed_rate": 0.336
+   },
+   {
+    "tau": 0.7,
+    "coverage": 0.813,
+    "macro_f1_answered": 0.787,
+    "accuracy_answered": 0.9,
+    "high_risk_missed_rate": 0.288
+   },
+   {
+    "tau": 0.8,
+    "coverage": 0.736,
+    "macro_f1_answered": 0.806,
+    "accuracy_answered": 0.929,
+    "high_risk_missed_rate": 0.176
+   }
+  ]
+ },
+ "fairness": {
+  "session|xgb_sensor_only": {
+   "driver_id=D1": {
+    "n": 872,
+    "macro_f1": 0.365,
+    "flag_rate_medium_or_high": 0.453,
+    "false_flag_rate_on_normal": 0.275
+   },
+   "driver_id=D2": {
+    "n": 1029,
+    "macro_f1": 0.306,
+    "flag_rate_medium_or_high": 0.632,
+    "false_flag_rate_on_normal": 0.676
+   },
+   "driver_id=D3": {
+    "n": 1019,
+    "macro_f1": 0.472,
+    "flag_rate_medium_or_high": 0.539,
+    "false_flag_rate_on_normal": 0.373
+   },
+   "driver_id=D4": {
+    "n": 999,
+    "macro_f1": 0.416,
+    "flag_rate_medium_or_high": 0.632,
+    "false_flag_rate_on_normal": 0.468
+   },
+   "road_type=highway": {
+    "n": 1726,
+    "macro_f1": 0.346,
+    "flag_rate_medium_or_high": 0.73,
+    "false_flag_rate_on_normal": 0.733
+   },
+   "road_type=secondary": {
+    "n": 2193,
+    "macro_f1": 0.393,
+    "flag_rate_medium_or_high": 0.44,
+    "false_flag_rate_on_normal": 0.302
+   },
+   "_gap_driver_macro_f1": 0.166,
+   "_gap_road_false_flag_rate": 0.431
+  },
+  "session|FULL: xgb_sensor+traffic+VAE_fusion": {
+   "driver_id=D1": {
+    "n": 872,
+    "macro_f1": 0.336,
+    "flag_rate_medium_or_high": 0.32,
+    "false_flag_rate_on_normal": 0.143
+   },
+   "driver_id=D2": {
+    "n": 1029,
+    "macro_f1": 0.321,
+    "flag_rate_medium_or_high": 0.616,
+    "false_flag_rate_on_normal": 0.645
+   },
+   "driver_id=D3": {
+    "n": 1019,
+    "macro_f1": 0.437,
+    "flag_rate_medium_or_high": 0.548,
+    "false_flag_rate_on_normal": 0.424
+   },
+   "driver_id=D4": {
+    "n": 999,
+    "macro_f1": 0.441,
+    "flag_rate_medium_or_high": 0.577,
+    "false_flag_rate_on_normal": 0.414
+   },
+   "road_type=highway": {
+    "n": 1726,
+    "macro_f1": 0.353,
+    "flag_rate_medium_or_high": 0.629,
+    "false_flag_rate_on_normal": 0.623
+   },
+   "road_type=secondary": {
+    "n": 2193,
+    "macro_f1": 0.398,
+    "flag_rate_medium_or_high": 0.439,
+    "false_flag_rate_on_normal": 0.308
+   },
+   "_gap_driver_macro_f1": 0.12,
+   "_gap_road_false_flag_rate": 0.315
+  },
+  "rule|xgb_sensor_only": {
+   "driver_id=D1": {
+    "n": 872,
+    "macro_f1": 0.746,
+    "flag_rate_medium_or_high": 0.241,
+    "false_flag_rate_on_normal": 0.152
+   },
+   "driver_id=D2": {
+    "n": 1029,
+    "macro_f1": 0.763,
+    "flag_rate_medium_or_high": 0.322,
+    "false_flag_rate_on_normal": 0.142
+   },
+   "driver_id=D3": {
+    "n": 1019,
+    "macro_f1": 0.736,
+    "flag_rate_medium_or_high": 0.341,
+    "false_flag_rate_on_normal": 0.171
+   },
+   "driver_id=D4": {
+    "n": 999,
+    "macro_f1": 0.766,
+    "flag_rate_medium_or_high": 0.438,
+    "false_flag_rate_on_normal": 0.14
+   },
+   "road_type=highway": {
+    "n": 1726,
+    "macro_f1": 0.979,
+    "flag_rate_medium_or_high": 0.421,
+    "false_flag_rate_on_normal": 0.026
+   },
+   "road_type=secondary": {
+    "n": 2193,
+    "macro_f1": 0.617,
+    "flag_rate_medium_or_high": 0.274,
+    "false_flag_rate_on_normal": 0.222
+   },
+   "_gap_driver_macro_f1": 0.03,
+   "_gap_road_false_flag_rate": 0.196
+  },
+  "rule|FULL: xgb_sensor+traffic+VAE_fusion": {
+   "driver_id=D1": {
+    "n": 872,
+    "macro_f1": 0.687,
+    "flag_rate_medium_or_high": 0.25,
+    "false_flag_rate_on_normal": 0.172
+   },
+   "driver_id=D2": {
+    "n": 1029,
+    "macro_f1": 0.74,
+    "flag_rate_medium_or_high": 0.311,
+    "false_flag_rate_on_normal": 0.14
+   },
+   "driver_id=D3": {
+    "n": 1019,
+    "macro_f1": 0.718,
+    "flag_rate_medium_or_high": 0.311,
+    "false_flag_rate_on_normal": 0.152
+   },
+   "driver_id=D4": {
+    "n": 999,
+    "macro_f1": 0.757,
+    "flag_rate_medium_or_high": 0.433,
+    "false_flag_rate_on_normal": 0.14
+   },
+   "road_type=highway": {
+    "n": 1726,
+    "macro_f1": 0.967,
+    "flag_rate_medium_or_high": 0.386,
+    "false_flag_rate_on_normal": 0.005
+   },
+   "road_type=secondary": {
+    "n": 2193,
+    "macro_f1": 0.408,
+    "flag_rate_medium_or_high": 0.284,
+    "false_flag_rate_on_normal": 0.233
+   },
+   "_gap_driver_macro_f1": 0.07,
+   "_gap_road_false_flag_rate": 0.228
+  }
+ },
+ "surrogate_diagnostic_macro_f1_vs_expressed_behaviour": 0.495,
+ "total_seconds": 1110.2
+}

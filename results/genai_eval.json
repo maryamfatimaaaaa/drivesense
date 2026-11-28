@@ -1,0 +1,127 @@
+{
+ "provider": "groq",
+ "provider_error": null,
+ "rag": {
+  "BM25 + road-type filter (used)": {
+   "precision_at_3": 0.767,
+   "recall_at_3": 0.95,
+   "hit_at_1": 1.0,
+   "unobservable_rule_retrieved": 0,
+   "wrong_road_speed_rule_retrieved": 0
+  },
+  "BM25, no metadata filter": {
+   "precision_at_3": 0.7,
+   "recall_at_3": 0.933,
+   "hit_at_1": 0.95,
+   "unobservable_rule_retrieved": 0,
+   "wrong_road_speed_rule_retrieved": 9
+  },
+  "TF-IDF cosine": {
+   "precision_at_3": 0.683,
+   "recall_at_3": 0.9,
+   "hit_at_1": 0.95,
+   "unobservable_rule_retrieved": 0,
+   "wrong_road_speed_rule_retrieved": 9
+  },
+  "random 3 rules": {
+   "precision_at_3": 0.133,
+   "recall_at_3": 0.175,
+   "hit_at_1": 0.2,
+   "unobservable_rule_retrieved": 4,
+   "wrong_road_speed_rule_retrieved": 10
+  }
+ },
+ "guardrails": {
+  "n_windows_sampled": 300,
+  "n_abstained": 52,
+  "abstention_reasons": {
+   "low_confidence": 48,
+   "insufficient_sensor_data": 3,
+   "out_of_distribution_input": 1
+  },
+  "n_explained": 248,
+  "clean_false_positive_rate": 0.0,
+  "clean_false_positive_examples": [],
+  "detection_by_fault": {
+   "number_fabrication": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G3": 482
+    }
+   },
+   "invented_rule": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G4": 248,
+     "G5": 248
+    }
+   },
+   "unsupported_event": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G7": 389
+    }
+   },
+   "legal_claim": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G3": 248,
+     "G5": 248
+    }
+   },
+   "driver_state": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G6": 248
+    }
+   },
+   "level_flip": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G2": 248
+    }
+   },
+   "urdu_number": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G3": 465
+    }
+   },
+   "urdu_missing": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G8": 248
+    }
+   },
+   "near_miss": {
+    "n": 248,
+    "detection_rate": 1.0,
+    "fired_checks": {
+     "G5": 248
+    }
+   }
+  },
+  "end_to_end_faulty_provider": {
+   "n": 150,
+   "explanation_source": {
+    "template_fallback": 150
+   },
+   "hallucinations_shown_to_user": 0,
+   "mean_latency_s": 0.0027
+  },
+  "rag_grounding_cite_rate": 1.0
+ },
+ "rating_sheet_rows": 20,
+ "abstention_unit_tests": {
+  "low_data": "insufficient_sensor_data",
+  "sensor_fault": "out_of_distribution_input"
+ }
+}
