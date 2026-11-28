@@ -38,13 +38,18 @@ STRICT RULES
 7. If traffic counts are present, mention them when they may explain the events (e.g. many motorcycles -> braking).
 8. 2-4 sentences of evidence, then ONE sentence that starts with "Advisory:" (Urdu: "مشورہ:") based on the cited rule.
 9. Urdu must be natural Urdu in Urdu script. Western digits are fine.
+10. Copy numbers exactly as they appear in EVIDENCE. Do NOT calculate new numbers (no sums, differences, durations, unit conversions or percentages of your own).
+11. Never use these words in either language: offence, illegal, violation, fine, penalty, challan, accident, crash, collision, near miss, reckless, careless, phone, drowsy, tired, distracted.
+12. "risk_level" must be exactly one word: low, medium or high. "cited_rules" is a list like ["R07"].
 
 Return ONLY a JSON object: {"risk_level": "<low|medium|high>", "english": "...", "urdu": "...", "cited_rules": ["R..", ...]}"""
 
 
-def build_user_prompt(evidence: dict, feedback=None) -> str:
+def build_user_prompt(evidence: dict, feedback=None, previous=None) -> str:
     payload = {k: v for k, v in evidence.items() if k not in ("allowed_numbers", "typed_numbers") and not k.startswith("_")}
     msg = "EVIDENCE:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
+    if feedback and previous:
+        msg += "\n\nYour previous answer:\n" + str(previous)[:2000]
     if feedback:
         msg += ("\n\nYour previous answer was REJECTED by the fact-checker for these reasons:\n- "
                 + "\n- ".join(feedback) + "\nRewrite the answer so that it follows every rule.")
@@ -52,6 +57,15 @@ def build_user_prompt(evidence: dict, feedback=None) -> str:
 
 
 # ======================================================================= hosted LLMs
+def _check(r):
+    """raise with the provider's own error message (e.g. invalid key, model decommissioned, rate limit)."""
+    if r.status_code >= 400:
+        try:
+            msg = r.json().get("error", {})
+            msg = msg.get("message", msg) if isinstance(msg, dict) else msg
+        except Exception:  # noqa: BLE001
+            msg = r.text[:300]
+        raise RuntimeError(f"HTTP {r.status_code}: {msg}")
 class GeminiClient:
     name = "gemini"
 
@@ -60,16 +74,16 @@ class GeminiClient:
         if not self.key:
             raise RuntimeError("GEMINI_API_KEY not set")
 
-    def generate(self, evidence, feedback=None):
+    def generate(self, evidence, feedback=None, previous=None):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         body = {
             "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-            "contents": [{"role": "user", "parts": [{"text": build_user_prompt(evidence, feedback)}]}],
+            "contents": [{"role": "user", "parts": [{"text": build_user_prompt(evidence, feedback, previous)}]}],
             "generationConfig": {"temperature": C.LLM_TEMPERATURE, "maxOutputTokens": C.LLM_MAX_TOKENS,
                                  "responseMimeType": "application/json"},
         }
         r = requests.post(url, params={"key": self.key}, json=body, timeout=C.LLM_TIMEOUT_S)
-        r.raise_for_status()
+        _check(r)
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
@@ -81,16 +95,16 @@ class GroqClient:
         if not self.key:
             raise RuntimeError("GROQ_API_KEY not set")
 
-    def generate(self, evidence, feedback=None):
+    def generate(self, evidence, feedback=None, previous=None):
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {self.key}"},
             json={"model": self.model, "temperature": C.LLM_TEMPERATURE, "max_tokens": C.LLM_MAX_TOKENS,
                   "response_format": {"type": "json_object"},
                   "messages": [{"role": "system", "content": SYSTEM_PROMPT},
-                               {"role": "user", "content": build_user_prompt(evidence, feedback)}]},
+                               {"role": "user", "content": build_user_prompt(evidence, feedback, previous)}]},
             timeout=C.LLM_TIMEOUT_S)
-        r.raise_for_status()
+        _check(r)
         return r.json()["choices"][0]["message"]["content"]
 
 
@@ -120,7 +134,7 @@ def _fmt(x, nd=1):
 class TemplateGenerator:
     name = "template"
 
-    def generate(self, evidence, feedback=None):
+    def generate(self, evidence, feedback=None, previous=None):
         ev, f, tc = evidence, evidence["features"], evidence.get("traffic") or {}
         lvl = ev["risk_level"]
         en, ur = [f"{LEVEL_EN[lvl]} risk."], [f"خطرے کی سطح: {LEVEL_UR[lvl]}۔"]
@@ -189,7 +203,7 @@ class FaultInjectingLLM:
     def __init__(self, fault=None, seed=0):
         self.base, self.fault, self.rng = TemplateGenerator(), fault, random.Random(seed)
 
-    def generate(self, evidence, feedback=None):
+    def generate(self, evidence, feedback=None, previous=None):
         out = json.loads(self.base.generate(evidence))
         fault = self.fault or self.rng.choice(FAULTS)
         en, ur = out["english"], out["urdu"]

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import pickle
+import re
 import time
 
 import numpy as np
@@ -88,7 +89,10 @@ class DriveSense:
                       traffic=None if traffic is None else {f"tc_{k}": float(row[f"tc_{k}"]) for k in
                                                             ["motorcycle", "truck", "bus", "person", "total_vehicles"]})
         hits, query = self.retriever.retrieve(rag_ev)
-        ev["rules"] = [dict(id=h["id"], title=h["title"], text=h["text"], numbers=h["numbers"]) for h in hits]
+        # legal-consequence sentences are removed from what the LLM sees (it must not claim offences; G5)
+        ev["rules"] = [dict(id=h["id"], title=h["title"], numbers=h["numbers"],
+                            text=" ".join(x for x in re.split(r"(?<=\.)\s+", h["text"]) if not re.search(r"offence|penal|fine", x, re.I)))
+                       for h in hits]
         ev["allowed_numbers"] = allowed_numbers(ev)
         ev["typed_numbers"] = typed_numbers(ev)
         ev["_rag_query"] = query
@@ -97,17 +101,20 @@ class DriveSense:
     # ---------------------------------------------------------------- generation with guardrails
     def explain(self, ev: dict, provider=None) -> dict:
         provider = provider or self.provider
-        trace, feedback = [], None
+        trace, feedback, raw = [], None, None
         payload = {k: v for k, v in ev.items() if not k.startswith("_") and k not in ("allowed_numbers", "typed_numbers")}
         for attempt in range(1 + C.LLM_MAX_REPAIRS):
             t = time.time()
             try:
-                raw = provider.generate(payload, feedback)
+                raw = provider.generate(payload, feedback, raw)
                 res = validate(raw, ev)
             except Exception as e:  # network / API errors are treated as a failed attempt
                 raw, res = None, dict(passed=False, violations=[f"provider error: {e}"], output=None)
             trace.append(dict(attempt=attempt, provider=provider.name, passed=res["passed"],
-                              violations=res["violations"], latency_s=round(time.time() - t, 2)))
+                              violations=res["violations"], latency_s=round(time.time() - t, 2),
+                              raw_output=(raw or "")[:1500]))
+            _log(dict(window=ev.get("window_id"), provider=provider.name, attempt=attempt,
+                      passed=res["passed"], violations=res["violations"], raw=raw))
             if res["passed"]:
                 return dict(explanation=res["output"], source=provider.name, trace=trace)
             feedback = res["violations"]
@@ -150,6 +157,16 @@ class DriveSense:
         reports = [self.assess_window(r, E[r.window_id], has_video=counts is not None, provider=provider)
                    for _, r in W.iterrows()]
         return reports, W
+
+
+def _log(rec):
+    """Append every LLM attempt to results/llm_attempts.jsonl (for debugging and for the report)."""
+    try:
+        C.RESULTS_DIR.mkdir(exist_ok=True)
+        with open(C.RESULTS_DIR / "llm_attempts.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
 
 
 def dumps(report) -> str:

@@ -67,3 +67,32 @@ def test_abstention_on_bad_input(setup):
     assert ds.assess_window(r, E[r.window_id])["abstain_reason"] == "insufficient_sensor_data"
     r["valid_frac"], r["jerk_abs_max"] = 1.0, 900.0
     assert ds.assess_window(r, E[r.window_id])["abstain_reason"] == "out_of_distribution_input"
+
+
+# ---------------------------------------------------------------- realistic LLM phrasing (regression for false rejections)
+FIX = C.ROOT / "tests" / "fixtures"
+
+
+def _answers():
+    return json.load(open(FIX / "llm_style_answers.json", encoding="utf-8"))
+
+
+@pytest.mark.parametrize("ans", _answers(), ids=lambda a: a["name"])
+def test_realistic_correct_answers_pass(ans):
+    ev = json.load(open(FIX / "evidence_risky.json", encoding="utf-8"))
+    body = {k: v for k, v in ans.items() if k != "name"}
+    assert validate(json.dumps(body, ensure_ascii=False), ev)["violations"] == []
+
+
+def test_realistic_answer_with_fabrication_fails():
+    ev = json.load(open(FIX / "evidence_risky.json", encoding="utf-8"))
+    a = _answers()[0]
+    a["english"] = a["english"].replace("42.4 km/h", "63.0 km/h")
+    assert not validate(json.dumps(a, ensure_ascii=False), ev)["passed"]
+
+
+def test_format_variants_are_normalised():
+    ev = json.load(open(FIX / "evidence_risky.json", encoding="utf-8"))
+    a = {k: v for k, v in _answers()[0].items() if k != "name"}
+    a["risk_level"], a["cited_rules"] = "High risk", ["[R07]"]
+    assert validate(json.dumps(a, ensure_ascii=False), ev)["passed"]

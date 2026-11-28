@@ -69,16 +69,25 @@ BINDINGS = {
     "speed_mean": [r"\b(?:speed averag\w*|average speed|mean speed)\D{0,12}" + N, r"اوسط رفتار\s*" + N],
     "speed_max": [r"\bmax(?:imum)?(?: speed)?\D{0,6}" + N, r"زیادہ سے زیادہ\s*" + N],
     "speed_std": [r"standard deviation\D{0,6}" + N, r"اتار چڑھاؤ\s*" + N],
-    "strongest_brake": [r"strongest\D{0,25}" + N, r"سب سے شدید\s*" + N],
+    "strongest_brake": [r"strongest (?:deceleration|brak\w*|hard[- ]brak\w*)\D{0,15}" + N],
+    "strongest_accel": [r"strongest acceleration\D{0,15}" + N],
+    "strongest_any": [r"سب سے شدید\s*" + N],
     "pct_over_limit": [N + r"\s*% of the window", N + r"\s*% حصے"],
 }
 
 
-def _field_value(ev, field):
+def _field_values(ev, field):
+    """Candidate values a named quantity may legitimately take."""
+    f = ev["features"]
+    brake = [f["ax_min"]] + [e["peak"] for e in ev["events"] if e["type"] == "hard_brake"]
+    accel = [f["ax_max"]] + [e["peak"] for e in ev["events"] if e["type"] == "sudden_acceleration"]
     if field == "strongest_brake":
-        pk = [e["peak"] for e in ev["events"] if e["type"] == "hard_brake"]
-        return min(pk) if pk else None
-    return ev["features"].get(field)
+        return brake
+    if field == "strongest_accel":
+        return accel
+    if field == "strongest_any":
+        return brake + accel
+    return [f[field]] if field in f else []
 
 
 def _matches(x, allowed):
@@ -101,6 +110,11 @@ def validate(raw: str, evidence: dict) -> dict:
         return dict(passed=False, violations=[f"G1 schema: unparseable or missing field ({e})"], output=None)
     en, ur = out["english"], out["urdu"]
     lvl = evidence["risk_level"]
+    # normalise harmless format variants from real LLMs ("High risk", "[R07]")
+    m = re.search(r"\b(low|medium|high)\b", out["risk_level"], re.I)
+    out["risk_level"] = m.group(1).lower() if m else out["risk_level"]
+    cr = out.get("cited_rules") or []
+    out["cited_rules"] = sorted({x for c in (cr if isinstance(cr, list) else [cr]) for x in re.findall(r"R\d+", str(c))})
     # G2
     if out["risk_level"].strip().lower() != lvl:
         v.append(f"G2 decision: risk_level '{out['risk_level']}' != pipeline decision '{lvl}'")
@@ -121,14 +135,15 @@ def validate(raw: str, evidence: dict) -> dict:
     for lang, txt in (("EN", en), ("UR", ur)):
         t2 = CITE.sub(" ", txt.translate(DIGITS))
         for field, pats in BINDINGS.items():
-            target = _field_value(evidence, field)
-            if target is None:
+            targets = _field_values(evidence, field)
+            if not targets:
                 continue
+            ok_vals = targets + [abs(x) for x in targets]
             for pat in pats:
                 for m in re.finditer(pat, t2, re.I):
                     x = float(m.group(1))
-                    if not _matches(x, [target, abs(target)]):
-                        v.append(f"G3 numbers: {lang} states {field.replace('_', ' ')} = {x} but evidence says {target}")
+                    if not _matches(x, ok_vals):
+                        v.append(f"G3 numbers: {lang} states {field.replace('_', ' ')} = {x} but evidence says {targets[0]}")
     # G4
     retrieved = {r["id"] for r in evidence["rules"]}
     cited = set(CITE.findall(en)) | set(CITE.findall(ur)) | set(out.get("cited_rules") or [])
@@ -171,7 +186,7 @@ def validate(raw: str, evidence: dict) -> dict:
     if _script_ratio(en, 0x0041, 0x007A) < 0.9:
         v.append("G8 language: English field is not mainly Latin script")
     # G9
-    if len(en.split()) > 120 or len(ur.split()) > 160:
+    if len(en.split()) > 150 or len(ur.split()) > 220:
         v.append("G9 length: explanation too long")
     return dict(passed=not v, violations=v, output=out)
 
@@ -183,11 +198,14 @@ def typed_numbers(evidence: dict) -> dict:
     sp += [e["speed_kmh"] for e in evidence["events"]]
     sp += [n for r in evidence["rules"] for n in r.get("numbers", []) if n >= 20]
     acc = [f["ax_min"], f["ax_max"], abs(f["ax_min"])] + [e["peak"] for e in evidence["events"]] + \
-          [abs(e["peak"]) for e in evidence["events"] if e["unit"] == "m/s^2"]
+          [abs(e["peak"]) for e in evidence["events"] if e["unit"] == "m/s^2"] + \
+          [abs(sf["value"]) for sf in evidence.get("top_factors_shap", [])]
     pct = [f.get("pct_over_limit", 0)] + [round(100 * x) for x in evidence["scores"].values()]
     cnt = [f["hard_brake_count"], f["sudden_accel_count"], f["swerve_count"], len(evidence["events"])]
     tr = list(tc.values())
-    rnd = lambda xs: sorted({round(float(x), 2) for x in xs} | {round(float(x), 1) for x in xs} | {float(round(x)) for x in xs})
+    def rnd(xs):
+        v = [float(x) for x in xs if isinstance(x, (int, float)) and x == x]     # drop NaN (e.g. no video)
+        return sorted({round(x, 2) for x in v} | {round(x, 1) for x in v} | {float(round(x)) for x in v})
     return dict(speed=rnd(sp), accel=rnd(acc), percent=rnd(pct), count=rnd(cnt), traffic=rnd(tr) if tc else [])
 
 
@@ -202,6 +220,9 @@ def allowed_numbers(evidence: dict) -> list[float]:
     for e in evidence["events"]:
         for k in ("t_start", "t_end", "peak", "speed_kmh"):
             add(e[k]); add(abs(e[k]))
+        add(round(e["t_end"] - e["t_start"], 1))           # event duration
+    for sf in evidence.get("top_factors_shap", []):        # SHAP factors are evidence too
+        add(sf["value"]); add(abs(sf["value"])); add(sf["contribution"]); add(abs(sf["contribution"]))
     for x in (evidence.get("traffic") or {}).values():
         add(x)
     for k, x in evidence["scores"].items():
